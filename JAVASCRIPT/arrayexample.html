@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript Projects</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f4f4f4;
+padding:20px;
+align-items:center;
+}
+
+/* To Do List*/
+
+input{
+padding:8px;
+width:200px;
+}
+
+button{
+padding:8px;
+margin:5px;
+background:blue;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.delete{
+background:red;
+}
+
+li{
+margin-top:10px;
+}
+
+/* Marks Calculator*/
+
+.container{
+background:white;
+padding:20px;
+width:350px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+</style>
+
+</head>
+
+<body>
+
+<!--To-Do List-->
+<h2>Assignment no:-1</h2>
+<h2>To-Do List Manager</h2>
+
+<input type="text" id="taskInput" placeholder="Enter a task">
+
+<button onclick="addTask()">Add Task</button>
+<button onclick="clearAll()">Clear All</button>
+
+<ul id="taskList"></ul>
+<br>
+
+<!--Mark Calculator-->
+<div class="container">
+<h2>Assignment no:-2</h2>
+
+<h2>Student Marks Calculator</h2>
+
+<input type="number" id="marks" placeholder="Enter mark">
+
+<br><br>
+
+<button onclick="addMark()">Add Marks</button>
+<button onclick="calculate()">Calculate</button>
+<button onclick="resetMarks()">Reset</button>
+
+<div id="result"></div>
+
+</div>
+<br>
+
+
+<!-- Search in Array -->
+<div class="container">
+<h2>Assignment no:-3</h2>
+
+<h2>Search in Array</h2>
+
+<input type="text" id="searchInput" placeholder="Search value">
+<button onclick="searchValue()">Search</button>
+
+<ul id="searchList"></ul>
+<p id="searchResult"></p>
+</div>
+<br>
+
+<!--Filter Even & Odd Numbers  -->
+<div class="container">
+<h2>Assignment no:-4</h2>
+<h2>Filter Even & Odd Numbers</h2>
+
+<input type="number" id="numInput" placeholder="Enter number">
+
+<br><br>
+
+<button onclick="addNumber()">Add Number</button>
+<button onclick="showEven()">Show Even</button>
+<button onclick="showOdd()">Show Odd</button>
+<button onclick="clearNumbers()">Clear</button>
+
+<p><b>Even Numbers:</b> <span id="evenResult"></span></p>
+<p><b>Odd Numbers:</b> <span id="oddResult"></span></p>
+
+</div>
+<br>
+
+<!--Sort name -->
+<div class="container">
+    <h2>Assignment no:-5</h2>
+<h2>Sort Names Alphabetically</h2>
+
+<input type="text" id="nameInput" placeholder="Enter name">
+
+<br><br>
+
+<button onclick="addName()">Add Name</button>
+<button onclick="sortNames()">Sort</button>
+<button onclick="resetNames()">Reset</button>
+
+<ul id="nameList"></ul>
+
+</div>
+
+<script>
+
+/* -------- To Do List -------- */
+
+let tasks = [];
+
+function addTask(){
+
+let input = document.getElementById("taskInput");
+let task = input.value;
+
+if(task === ""){
+alert("Enter a task");
+return;
+}
+
+tasks.push(task);
+
+input.value = "";
+
+displayTasks();
+}
+
+function displayTasks(){
+
+let list = document.getElementById("taskList");
+
+list.innerHTML = "";
+
+tasks.forEach(function(task,index){
+
+let li = document.createElement("li");
+
+li.innerHTML = task +
+' <button class="delete" onclick="deleteTask('+index+')">Delete</button>';
+
+list.appendChild(li);
+
+});
+}
+
+function deleteTask(index){
+
+tasks.splice(index,1);
+
+displayTasks();
+
+}
+
+function clearAll(){
+
+tasks = [];
+
+displayTasks();
+
+}
+
+
+/* -------- Marks Calculator -------- */
+
+let marksArray = [];
+
+function addMark(){
+
+let mark = Number(document.getElementById("marks").value);
+
+if(mark==""){
+alert("Enter marks");
+return;
+}
+
+marksArray.push(mark);
+
+document.getElementById("marks").value="";
+
+alert("Marks Added");
+
+}
+
+function calculate(){
+
+if(marksArray.length==0){
+alert("Add marks first");
+return;
+}
+
+let total = 0;
+
+for(let i=0;i<marksArray.length;i++){
+total += marksArray[i];
+}
+
+let average = total / marksArray.length;
+
+let highest = Math.max(...marksArray);
+let lowest = Math.min(...marksArray);
+
+document.getElementById("result").innerHTML =
+"Total Marks: " + total + "<br>" +
+"Average Marks: " + average.toFixed(2) + "<br>" +
+"Highest Marks: " + highest + "<br>" +
+"Lowest Marks: " + lowest;
+
+}
+
+function resetMarks(){
+
+marksArray = [];
+
+document.getElementById("result").innerHTML = "";
+
+}
+
+/* -------- Search in Array -------- */
+
+let searchArray = ["Java","HTML","CSS","JavaScript","React"];
+
+displaySearch();
+
+function displaySearch(){
+let list=document.getElementById("searchList");
+list.innerHTML="";
+
+searchArray.forEach(function(item){
+let li=document.createElement("li");
+li.textContent=item;
+list.appendChild(li);
+});
+}
+
+function searchValue(){
+
+let value = document.getElementById("searchInput").value;
+let list=document.getElementById("searchList").children;
+
+let found=false;
+
+for(let i=0;i<searchArray.length;i++){
+
+if(searchArray[i].toLowerCase() === value.toLowerCase()){
+
+list[i].classList.add("highlight");
+found=true;
+
+}else{
+list[i].classList.remove("highlight");
+}
+
+}
+
+if(found){
+document.getElementById("searchResult").innerText="Found!";
+}else{
+document.getElementById("searchResult").innerText="Not Found!";
+}
+
+}
+
+/* -------- Even Odd Filter -------- */
+
+let numbers = [];
+
+function addNumber(){
+
+let num = Number(document.getElementById("numInput").value);
+
+if(num==""){
+alert("Enter number");
+return;
+}
+
+numbers.push(num);
+
+document.getElementById("numInput").value="";
+}
+
+function showEven(){
+
+let even = numbers.filter(function(n){
+return n % 2 === 0;
+});
+
+document.getElementById("evenResult").innerText = even.join(", ");
+}
+
+function showOdd(){
+
+let odd = numbers.filter(function(n){
+return n % 2 !== 0;
+});
+
+document.getElementById("oddResult").innerText = odd.join(", ");
+}
+
+function clearNumbers(){
+
+numbers = [];
+
+document.getElementById("evenResult").innerText = "";
+document.getElementById("oddResult").innerText = "";
+}
+
+/* -------- Sort Names -------- */
+
+let namesArray = [];
+
+function addName(){
+
+let name = document.getElementById("nameInput").value;
+
+if(name === ""){
+alert("Enter name");
+return;
+}
+
+namesArray.push(name);
+
+document.getElementById("nameInput").value="";
+
+displayNames();
+}
+
+function displayNames(){
+
+let list = document.getElementById("nameList");
+
+list.innerHTML = "";
+
+namesArray.forEach(function(name){
+let li = document.createElement("li");
+li.textContent = name;
+list.appendChild(li);
+});
+
+}
+
+function sortNames(){
+
+namesArray.sort();  // alphabetical sort
+
+displayNames();
+
+}
+
+function resetNames(){
+
+namesArray = [];
+
+displayNames();
+
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<input type="text" id="taskInput" placeholder="Enter task">
+<button onclick="addTask()">Add</button>
+
+<ul id="taskList"></ul>
+
+<script>
+function addTask() {
+    let input = document.getElementById("taskInput");
+    let taskText = input.value;
+
+    if (taskText === "") return;
+
+    let li = document.createElement("li");
+    li.innerText = taskText;
+
+    li.onclick = function () {
+        li.style.textDecoration = "line-through";
+    };
+
+    let btn = document.createElement("button");
+    btn.innerText = "Delete";
+    btn.onclick = function () {
+        li.remove();
+    };
+
+    li.appendChild(btn);
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>

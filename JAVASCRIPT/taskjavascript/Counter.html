@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Counter App</title>
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    padding: 50px;
+}
+
+h1 {
+    font-size: 40px;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 5px;
+    font-size: 18px;
+}
+</style>
+
+</head>
+<body>
+
+<h2>Counter App</h2>
+
+<h1 id="count">0</h1>
+
+<button onclick="increase()">+1</button>
+<button onclick="decrease()">-1</button>
+<button onclick="reset()">Reset</button>
+
+<script>
+// Load saved value
+let count = localStorage.getItem("count") 
+    ? parseInt(localStorage.getItem("count")) 
+    : 0;
+
+document.getElementById("count").innerText = count;
+
+// Update function
+function update() {
+    document.getElementById("count").innerText = count;
+    localStorage.setItem("count", count);
+}
+
+// Buttons
+function increase() {
+    count++;
+    update();
+}
+
+function decrease() {
+    count--;
+    update();
+}
+
+function reset() {
+    count = 0;
+    update();
+}
+</script>
+
+</body>
+</html>

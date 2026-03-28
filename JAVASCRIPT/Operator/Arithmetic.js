@@ -1,0 +1,20 @@
+// Accept two numbers from user
+
+let num1 = 12;
+let num2 = 4;
+
+// Arithmetic operations
+
+let addition = num1 + num2;
+let subtraction = num1 - num2;
+let multiplication = num1 * num2;
+let division = num1 / num2;
+let modulus = num1 % num2;
+
+// Display results
+
+console.log("Addition: " + addition);
+console.log("Subtraction: " + subtraction);
+console.log("Multiplication: " + multiplication);
+console.log("Division: " + division);
+console.log("Modulus: " + modulus);

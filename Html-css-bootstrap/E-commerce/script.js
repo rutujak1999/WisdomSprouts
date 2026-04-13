@@ -1,4 +1,3 @@
-
 titleElmt = document.querySelector('#title')
 descriptionElmt = document.querySelector('#description')
 categoryElmt = document.querySelector('#category')
@@ -25,23 +24,44 @@ function saveCartToLocal(c){
 function getCartFromLocal (){
     return JSON.parse(localStorage.getItem('Cart81'))
 }
+function renderProducts(renProd) {
+    const renderProducts1 = renProd || getFromLocal()
+    console.log(renderProducts)
 
-function renderProducts() {
-    let products = getFromLocal() || []
+    renderProductsElmt.innerHTML = renderProducts1.map((prod, index) => `
+            <div class='col-12 col-md-6 col-lg-4 mr-2'>
+<div class="card" style="width: 18rem;">
+  <div class="card-body">
+    <h4 class="card-title">${prod.title}</h4>
+    <p class="card-text">${prod.description}</p>
+    <h5>Price : &#8377; <span>${prod.price}</span></h5>
+    <button class="btn btn-primary" onclick="addToCart(${prod.id})">Add To Cart</button>
+  </div>
+</div>
 
-    renderProductsElmt.innerHTML = products.map((prod) => `
-        <div class='col-12 col-md-6 col-lg-4 mb-3'>
-            <div class="card p-2">
-                <h4>${prod.title}</h4>
-                <p>${prod.description}</p>
-                <h5>₹${prod.price}</h5>
-                <button class="btn btn-primary" onclick="addToCart(${prod.id})">
-                    Add To Cart
-                </button>
             </div>
-        </div>
     `).join('')
 }
+
+
+
+function searchByName(){
+    searchInputValue = document.getElementById('searchInput').value
+    const renderProducts2 = getFromLocal()
+
+    const prodSearchByName = renderProducts2.filter((p)=>p.title.toLowerCase().includes(searchInputValue.toLowerCase()))
+
+    console.log(prodSearchByName)
+    renderProducts(prodSearchByName)
+}
+
+function clearFilter(){
+    renderProducts()
+}
+
+
+
+
 
 function AddNewProduct() {
     titleV = titleElmt.value
@@ -60,7 +80,7 @@ function AddNewProduct() {
         price: priceV,
         quantity: quantityV
     }
-    getProd = getFromLocal() 
+    getProd = getFromLocal()
     console.log(getProd)
     getProd.push(newProduct)
     console.log(getProd)
@@ -76,13 +96,8 @@ function AddNewProduct() {
     // close the modal after succesfully added prodcut 
 }
 
-if (!titleElmt.value || !priceElmt.value) {
-    alert("Title and Price भर")
-    return
-}
-
 function addToCart(id){
-    cartLengthElmt.textContent = getCArtFromLocal.length
+    const getCArtFromLocal = getCartFromLocal()
 
     getProd = getFromLocal()
 
@@ -150,14 +165,8 @@ renderProducts()
 
 })
 
-console.log({
-    title: titleElmt.value,
-    description: descriptionElmt.value,
-    category: categoryElmt.value,
-    brand: brandElmt.value,
-    price: priceElmt.value,
-    quantity: quantityElmt.value
-})
+
+
 
 
 // *******************. localStorage concept. *************

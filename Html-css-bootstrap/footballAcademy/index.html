@@ -1,124 +1,142 @@
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Football Academy</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="./styles.css" >
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 </head>
 <body>
 
-<!-- ===== NAVBAR ===== -->
-<header>
-    <div class="logo">⚽</div>
-    <nav>
-        <a href="#">Home</a>
-        <a href="#">About</a>
-        <a href="#">Register</a>
-        <a href="#">Contact</a>
+<!-- HERO SECTION (IMAGE) -->
+<header class="hero">
+
+    <nav class="navbar">
+        <div class="logo">⚽ CHAMPACADEMY</div>
+        <ul>
+            <li>HOME</li>
+            <li>ABOUT</li>
+            <li>REGISTER</li>
+            <li>CONTACT</li>
+        </ul>
     </nav>
+
+    <div class="hero-text">
+        <h1>
+            TRAIN LIKE <br>
+            A <span>CHAMP</span>
+        </h1>
+    </div>
+
 </header>
 
-<!-- ===== HERO SECTION ===== -->
-<section class="hero">
-    <div class="hero-content">
-        <h1>TRAIN LIKE <br> <span>A CHAMP</span></h1>
-    </div>
-</section>
-
-<!-- ===== ABOUT SECTION ===== -->
+<!-- ABOUT -->
 <section class="about">
     <div class="about-img">
-        <img src="./assets/football players.jpg" alt="football">
+        <img src="./assets/football players.jpg">
     </div>
+
     <div class="about-text">
-        <h2>Founding of the Football Academy</h2>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. 
-        We train young talents to become champions.</p>
+        <h2><span></span> FOUNDING OF THE <br> FOOTBALL ACADEMY</h2>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit.</p>
     </div>
 </section>
 
-<!-- ===== PLAYER OF WEEK ===== -->
-<section class="player-week">
-    <div class="player-content">
-        <h3>Player of the Week</h3>
-        <h1>JOHAN BRANDY</h1>
-        <p>10 Goals | 5 Assists</p>
-    </div>
+<!-- BANNER -->
+<section class="banner">
+    <h1>NEVER LET THE <span>FEAR</span> OF LOSING KEEP YOU FROM <span>WINNING</span></h1>
+    <button>REGISTER NOW</button>
 </section>
 
-<!-- ===== GALLERY ===== -->
-<section class="gallery">
-    <h2>Gallery</h2>
-    <div class="gallery-images">
-        <img src="./assets/football1.jpg">
-        <img src="./assets/football2.jpg">
-        <img src="./assets/football3.jpg">
-    </div>
-</section>
-
-<!-- ===== JOIN TEAM ===== -->
-<section class="join">
-    <h2>Join The Team!</h2>
-    <form>
-        <input type="text" placeholder="Name">
-        <input type="text" placeholder="Surname">
-        <input type="date">
-        <input type="text" placeholder="Phone Number">
-        <button type="submit">Submit</button>
-    </form>
-
-</section>
-
-<!-- ===== COACHES ===== -->
+<!-- COACH -->
 <section class="coaches">
     <div class="coach">
         <img src="./assets/dhoni.jpg">
-        <h3> mahedra dhoni</h3>
-        <p>Head dhoni</p>
-    </div>
-
+        <div class="coach-text">
+            <h2><span></span> mahedhar dhoni</h2>
+            <h4>HEAD COACH</h4>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </div>
     <div class="coach">
         <img src="./assets/kohli.jpg">
-        <h3>virat kohli</h3>
-        <p>Assistant kohli</p>
-    </div>
-
+        <div class="coach-text">
+            <h2><span></span> virat kohli</h2>
+            <h4>HEAD COACH</h4>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </div>
     <div class="coach">
         <img src="./assets/panday.jpg">
-        <h3>hardik panday</h3>
-        <p>U15 Coach</p>
+        <div class="coach-text">
+            <h2><span></span> hardhik panday</h2>
+            <h4>HEAD COACH</h4>
+            <p>Lorem ipsum dolor sit amet.</p>
+        </div>
     </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
-<footer>
-    <h2>Ready for your first training?</h2>
-    <div class="footer-links">
-        <a href="#">Home</a>
-        <a href="#">About</a>
-        <a href="#">Register</a>
-        <a href="#">Contact</a>
+<!-- PLAYER HERO (COLOR ONLY) -->
+<section class="player-hero">
+    <div class="player-text">
+        <h4>PLAYER OF THE WEEK</h4>
+        <h1>JOHAN BRANDY</h1>
+        <p><span class="blue">10 GOALS</span> &nbsp;&nbsp; 5 ASSISTS</p>
     </div>
+
+</section>
+<!-- GALLERY SECTION --> 
+ <section class="gallery-section">
+     <h2 class="gallery-title"><span></span> GALLERY</h2>
+      <div class="gallery"> 
+        <img src="./assets/football1.jpg" >
+        <img src="./assets/football2.jpg" > 
+        <img src="./assets/football3.jpg"> 
+        </div>
+        <div class="arrows"> &#10094; &nbsp;&nbsp; &#10095; </div>
+  </section>
+
+   <!-- JOIN SECTION --> 
+    <section class="join"> 
+        <div class="join-left"> 
+            <h2><span></span> JOIN THE TEAM!</h2> 
+            <form> 
+                <input type="text" placeholder="NAME">
+                 <input type="text" placeholder="SURNAME"> 
+                 <input type="email" placeholder="EMAIL ID"> 
+                 <input type="text" placeholder="PHONE NUMBER">
+                 </form> 
+                 <div class="join-links"> 
+                    <a href="#">Submit</a> 
+                    <span>|</span> 
+                    <a href="#">More info</a> 
+                  </div> 
+                </div> 
+                <div class="join-right"> 
+                    <div class="triangle"></div> 
+                    <img src="./assets/football.jpg" alt="Football"> 
+                </div> 
+            </section>
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-left">
+        <h2>READY FOR YOUR <br><span>FIRST</span> TRAINING?</h2>
+    </div>
+
+    <div class="footer-center">
+        <ul>
+            <li>HOME</li>
+            <li>ABOUT</li>
+            <li>REGISTER</li>
+            <li>CONTACT</li>
+        </ul>
+    </div>
+
+    
+    <div class="footer-right">
+    <div class="social"><i class="fab fa-instagram"></i></div>
+    <div class="social"><i class="fab fa-facebook-f"></i></div>
+    <div class="social"><i class="fab fa-linkedin-in"></i></div>
+</div>
 </footer>
 
-    <nav></nav>
-    <header>
-        <img src="./assets/football players.jpg" alt="header img" />
-    </header>
-    <section id="foundingAcademy">
-        <div class="foundingAca">
-            <div class="imgDiv">
-                <img src="./assets/footballchild.jpg"/>
-            </div>
-            <div class="contentDiv">
-                <h3 class="headingFounding">founding of the football academy</h3>
-            <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type </p>
-        <p>Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type 
-</p>    
-        </div>
-        </div>
-    </section>
 </body>
 </html>
